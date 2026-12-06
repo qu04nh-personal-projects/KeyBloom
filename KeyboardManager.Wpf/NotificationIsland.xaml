@@ -1,0 +1,173 @@
+<Window x:Class="KeyboardManager.Wpf.NotificationIsland"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        Focusable="False"
+        IsHitTestVisible="False">
+    <Grid x:Name="RootGrid" Margin="32,14,32,36" RenderTransformOrigin="0.5,0">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="PillScale" ScaleX="0.92" ScaleY="0.92"/>
+                <TranslateTransform x:Name="PillTranslate" Y="-16"/>
+            </TransformGroup>
+        </Grid.RenderTransform>
+
+        <!-- Main Frosted Pearlescent Pill -->
+        <Border x:Name="PillBorder"
+                CornerRadius="28"
+                MinWidth="240"
+                MaxWidth="480"
+                BorderThickness="1"
+                SizeChanged="PillBorder_SizeChanged">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FAFCFF" Offset="0"/>
+                    <GradientStop Color="#F1F4FA" Offset="0.55"/>
+                    <GradientStop Color="#E8EDF7" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FFFFFF" Offset="0"/>
+                    <GradientStop Color="#D8E0EE" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            <Border.Effect>
+                <DropShadowEffect Color="#1E293B" BlurRadius="28" ShadowDepth="8" Opacity="0.24"/>
+            </Border.Effect>
+
+            <Grid>
+                <!-- Clipped Aurora Mesh Layer -->
+                <Grid x:Name="AuroraLayer" IsHitTestVisible="False">
+                    <Grid.Effect>
+                        <BlurEffect Radius="32"/>
+                    </Grid.Effect>
+
+                    <!-- Blob 1: Sky Blue / Primary -->
+                    <Ellipse x:Name="Blob1"
+                             Width="140" Height="96"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Top"
+                             Margin="0,-24,36,0"
+                             Opacity="0.88">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="Blob1Translate" X="0" Y="0"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop x:Name="Blob1Color1" Color="#38BDF8" Offset="0"/>
+                                <GradientStop x:Name="Blob1Color2" Color="#60A5FA" Offset="0.55"/>
+                                <GradientStop Color="#0038BDF8" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Blob 2: Coral / Peach -->
+                    <Ellipse x:Name="Blob2"
+                             Width="136" Height="90"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Bottom"
+                             Margin="0,0,58,-28"
+                             Opacity="0.82">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="Blob2Translate" X="0" Y="0"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop x:Name="Blob2Color1" Color="#FB7185" Offset="0"/>
+                                <GradientStop x:Name="Blob2Color2" Color="#FDBA74" Offset="0.6"/>
+                                <GradientStop Color="#00FB7185" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Blob 3: Soft Lavender -->
+                    <Ellipse x:Name="Blob3"
+                             Width="120" Height="84"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Margin="20,0,0,0"
+                             Opacity="0.55">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="Blob3Translate" X="0" Y="0"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop x:Name="Blob3Color1" Color="#A78BFA" Offset="0"/>
+                                <GradientStop Color="#00A78BFA" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+
+                <!-- Subtle Frosted Veil for crisp text legibility -->
+                <Border x:Name="FrostVeil" CornerRadius="27" IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#66FFFFFF" Offset="0"/>
+                            <GradientStop Color="#22FFFFFF" Offset="0.6"/>
+                            <GradientStop Color="#38FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <!-- Inner Specular Bevel Highlight (3D Pill Rim) -->
+                <Border CornerRadius="27"
+                        BorderThickness="1.5,1.5,1,0.5"
+                        IsHitTestVisible="False">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#E6FFFFFF" Offset="0"/>
+                            <GradientStop Color="#33FFFFFF" Offset="0.55"/>
+                            <GradientStop Color="#66FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                </Border>
+
+                <!-- Content -->
+                <Grid Margin="16,10,22,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Status Dot Badge -->
+                    <Border x:Name="BadgeBg"
+                            Grid.Column="0"
+                            Width="26" Height="26"
+                            CornerRadius="13"
+                            Margin="0,0,11,0"
+                            VerticalAlignment="Center">
+                        <Ellipse x:Name="BadgePulse" Width="9" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Title + Message -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="TitleText"
+                                   FontFamily="Segoe UI"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#475569"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="MessageText"
+                                   FontFamily="Segoe UI"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#0F172A"
+                                   TextWrapping="Wrap"
+                                   MaxHeight="40"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,0.5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

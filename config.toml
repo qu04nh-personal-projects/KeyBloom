@@ -1,0 +1,73 @@
+# Cấu hình KeyBloom. Sửa file rồi nhấn Ctrl+Shift+Alt+R để nạp lại.
+
+# ---- Đổi phím (remap) ----
+# Tên phím: A-Z, 0-9, F1-F24, Esc, Tab, CapsLock, Enter, Space, Backspace,
+# Delete, Insert, Home, End, PageUp, PageDown, Left, Right, Up, Down,
+# LShift, RShift, LCtrl, RCtrl, LAlt, RAlt, LWin, RWin, PrintScreen, ...
+# [[remap]]
+# from = "RAlt"
+# to = "RCtrl"
+
+# ---- Phím tắt (hotkey) ----
+# Modifier: Ctrl, Alt, Shift, Win. Ví dụ "Ctrl+Alt+T".
+# action: toggle_taskbar | toggle_autohide | toggle_tray | reload | quit | run:<lệnh>
+[[hotkey]]
+keys = "Ctrl+Alt+T"
+action = "toggle_taskbar"
+
+[[hotkey]]
+keys = "Ctrl+Alt+H"
+action = "toggle_autohide"
+
+[[hotkey]]
+keys = "Ctrl+Alt+R"
+action = "toggle_tray"
+
+[[hotkey]]
+keys = "Ctrl+Shift+Alt+R"
+action = "reload"
+
+[[hotkey]]
+keys = "Ctrl+Alt+Q"
+action = "quit"
+
+[[hotkey]]
+keys = "Ctrl+Shift+Alt+S"
+action = "search"
+
+# ---- Mở ứng dụng nhanh (Ctrl + Alt + chữ cái đầu) ----
+[[hotkey]]
+keys = "Ctrl+Alt+B"
+action = 'run:"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe"'
+
+[[hotkey]]
+keys = "Ctrl+Alt+S"
+action = "run:C:\\Users\\NEO16S\\AppData\\Roaming\\Spotify\\Spotify.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+C"
+action = "run:C:\\Users\\NEO16S\\AppData\\Local\\Programs\\Google\\Chrome\\Application\\chrome.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+V"
+action = "run:C:\\Users\\NEO16S\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+E"
+action = "run:explorer.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+Z"
+action = "run:C:\\Users\\NEO16S\\AppData\\Local\\Programs\\Zalo\\Zalo.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+O"
+action = "run:C:\\Users\\NEO16S\\AppData\\Local\\Programs\\Obsidian\\Obsidian.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+A"
+action = "run:C:\\Users\\NEO16S\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe"
+
+[[hotkey]]
+keys = "Ctrl+Alt+N"
+action = "run:notepad.exe"
